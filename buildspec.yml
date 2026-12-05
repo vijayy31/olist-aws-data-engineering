@@ -1,0 +1,12 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - python -m pip install -r olist_analytics_dbt/requirements.txt
+
+  build:
+    commands:
+      - dbt build --project-dir olist_analytics_dbt --profiles-dir ci --select "+mart_monthly_sales_by_state"

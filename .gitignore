@@ -1,0 +1,19 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.vscode
+
+# Virtual environments
+.venv
+.env
+
+.env
+.env.*
+.venv/
+**/target/
+**/logs/
+**/dbt_packages/

@@ -1,0 +1,12 @@
+olist_analytics_dbt:
+  outputs:
+    dev:
+      database: awsdatacatalog
+      work_group: primary
+      region_name: "{{ env_var('AWS_DEFAULT_REGION') }}"
+      s3_data_dir: s3://olist-commerce-project-31/gold/olist/
+      s3_staging_dir: s3://olist-commerce-project-31/athena-results/
+      schema: olist_gold_db
+      threads: 1
+      type: athena
+  target: dev

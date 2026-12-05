@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  -  name: fct_orders
+     description: "One row per Olist order, with item, freight, and payment totals."
+     columns:
+       -  name: order_id
+          data_tests:
+            -  not_null
+            -  unique

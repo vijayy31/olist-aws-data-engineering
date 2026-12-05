@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  -  name: olist_silver_db
+     catalog: awsdatacatalog
+     schema: olist_silver_db
+     tables:
+       -  name: silver_orders
+       -  name: silver_order_items
+       -  name: silver_order_payments
+       -  name: silver_customers
+     

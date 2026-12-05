@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer location for each customer_id referenced by Olist orders."
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
