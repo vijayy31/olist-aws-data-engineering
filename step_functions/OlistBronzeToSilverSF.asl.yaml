@@ -1,0 +1,58 @@
+Comment: A description of my state machine
+StartAt: Loop-all-files
+States:
+  Loop-all-files:
+    Type: Map
+    ItemProcessor:
+      ProcessorConfig:
+        Mode: INLINE
+      StartAt: olist-bronze-to-silver
+      States:
+        olist-bronze-to-silver:
+          Type: Task
+          Resource: arn:aws:states:::glue:startJobRun.sync
+          Arguments:
+            JobName: olist-bronze-to-silver
+            Arguments:
+              '--BATCH_ID': '{% $states.input.batch_id %}'
+              '--ENTITY': '{% $states.input.entity %}'
+          End: true
+    Items: '{% $states.input.entities %}'
+    ItemSelector:
+      batch_id: '{% $states.input.batch_id %}'
+      entity: '{% $states.context.Map.Item.Value %}'
+    MaxConcurrency: 1
+    Next: olist-silver-db-crawler
+  olist-silver-db-crawler:
+    Type: Task
+    Arguments:
+      Name: olist-silver-crawler
+    Resource: arn:aws:states:::aws-sdk:glue:startCrawler
+    Next: Wait before checking crawler
+  Wait before checking crawler:
+    Type: Wait
+    Seconds: 30
+    Next: GetCrawlerStatus
+  GetCrawlerStatus:
+    Type: Task
+    Arguments:
+      Name: olist-silver-crawler
+    Resource: arn:aws:states:::aws-sdk:glue:getCrawler
+    Next: Check crawler status
+  Check crawler status:
+    Type: Choice
+    Choices:
+      - Next: Wait before checking crawler
+        Condition: '{% $states.input.Crawler.State in [''RUNNING'', ''STOPPING''] %}'
+      - Next: Silver-Success
+        Condition: >-
+          {% $states.input.Crawler.State = 'READY' and
+          $states.input.Crawler.LastCrawl.Status = 'SUCCEEDED' %}
+    Default: Silver-Fail
+  Silver-Fail:
+    Type: Fail
+    Error: CrawlerDidNotSucceed
+    Cause: Check the Glue crawler run history for the crawl status and error message.
+  Silver-Success:
+    Type: Succeed
+QueryLanguage: JSONata
