@@ -61,11 +61,19 @@
           "Condition": "{% $states.input.Crawler.State in ['RUNNING', 'STOPPING'] %}"
         },
         {
-          "Next": "Silver-Success",
+          "Next": "Codebuild-Olist-DBT-Gold",
           "Condition": "{% $states.input.Crawler.State = 'READY' and $states.input.Crawler.LastCrawl.Status = 'SUCCEEDED' %}"
         }
       ],
       "Default": "Silver-Fail"
+    },
+    "Codebuild-Olist-DBT-Gold": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::codebuild:startBuild.sync",
+      "Arguments": {
+        "ProjectName": "olist-dbt-gold"
+      },
+      "Next": "Silver-Success"
     },
     "Silver-Fail": {
       "Type": "Fail",
