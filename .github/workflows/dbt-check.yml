@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dbt dependencies
-        run: python -m pip install -r olist_analytics/requirements.txt
+        run: python -m pip install -r olist_analytics_dbt/requirements.txt
 
       - name: Parse the dbt project
-        run: dbt parse --project-dir olist_analytics --profiles-dir ci
+        run: dbt parse --project-dir olist_analytics_dbt --profiles-dir ci
