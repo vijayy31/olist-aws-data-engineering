@@ -1,0 +1,11 @@
+{
+  "batch_id": "batch_2017_01",
+  "purchase_month": "2017-01",
+  "row_counts": {
+    "orders.csv": 800,
+    "order_items.csv": 955,
+    "order_payments.csv": 850,
+    "customers.csv": 800
+  },
+  "payment_total_brl": "138488.04"
+}

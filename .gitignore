@@ -17,3 +17,5 @@ wheels/
 **/target/
 **/logs/
 **/dbt_packages/
+
+/olist_*_dataset
