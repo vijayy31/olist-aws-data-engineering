@@ -1,0 +1,12 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+.env
+.env.*
+.venv/
+**/target/
+**/logs/
+**/dbt_packages/

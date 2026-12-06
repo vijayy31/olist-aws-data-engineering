@@ -19,3 +19,4 @@ wheels/
 **/dbt_packages/
 
 /olist_*_dataset
+*/.user.yml
