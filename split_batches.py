@@ -49,7 +49,7 @@ for month in ["2017-01", "2017-02", "2017-03"]:
     for filename, data in batch_files.items():
         data.to_csv(folder / filename, index=False)
 
-    # Save source totals so we can check Glue and Redshift later.
+    # Save source totals so we can check Glue and Athena later.
     payment_total = sum(month_payments["payment_value"].map(Decimal), Decimal("0"))
     manifest = {
         "batch_id": batch_id,
